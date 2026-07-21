@@ -5,7 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
-import android.widget.Button
+import android.view.View
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -23,23 +24,33 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * Intended use: recovering a password on a ZIP archive that YOU created or
  * legitimately own but have forgotten the password for. It tries numeric
- * PINs or a small built-in list of common passwords against the archive
- * locally on-device.
+ * PINs, a small built-in list of common passwords, or a password list file
+ * you supply yourself — all tested locally on-device.
  */
 class ZipToolActivity : AppCompatActivity() {
 
     private var selectedZipPath: String? = null
+    private var selectedPasswordFilePath: String? = null
     private val isRunning = AtomicBoolean(false)
 
     private lateinit var txtSelectedFile: TextView
+    private lateinit var txtSelectedPasswordFile: TextView
+    private lateinit var btnPickPasswordFile: View
     private lateinit var txtStatus: TextView
     private lateinit var progressBar: ProgressBar
     private lateinit var radioGroup: RadioGroup
 
-    private val pickFileLauncher =
+    private val pickZipLauncher =
         registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
-                result.data?.data?.let { uri -> handlePickedFile(uri) }
+                result.data?.data?.let { uri -> handlePickedZip(uri) }
+            }
+        }
+
+    private val pickPasswordFileLauncher =
+        registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.data?.let { uri -> handlePickedPasswordFile(uri) }
             }
         }
 
@@ -48,23 +59,42 @@ class ZipToolActivity : AppCompatActivity() {
         setContentView(R.layout.activity_zip_tool)
 
         txtSelectedFile = findViewById(R.id.txtSelectedFile)
+        txtSelectedPasswordFile = findViewById(R.id.txtSelectedPasswordFile)
+        btnPickPasswordFile = findViewById(R.id.btnPickPasswordFile)
         txtStatus = findViewById(R.id.txtStatus)
         progressBar = findViewById(R.id.progressBar)
         radioGroup = findViewById(R.id.radioMode)
 
-        findViewById<Button>(R.id.btnPickZip).setOnClickListener { openFilePicker() }
-        findViewById<Button>(R.id.btnStart).setOnClickListener { startRecovery() }
+        findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<View>(R.id.btnPickZip).setOnClickListener { openZipPicker() }
+        btnPickPasswordFile.setOnClickListener { openPasswordFilePicker() }
+        findViewById<View>(R.id.btnStart).setOnClickListener { startRecovery() }
+
+        radioGroup.setOnCheckedChangeListener { _, checkedId ->
+            val showCustomPicker = checkedId == R.id.radioCustomFile
+            btnPickPasswordFile.visibility = if (showCustomPicker) View.VISIBLE else View.GONE
+            txtSelectedPasswordFile.visibility =
+                if (showCustomPicker && selectedPasswordFilePath != null) View.VISIBLE else View.GONE
+        }
     }
 
-    private fun openFilePicker() {
+    private fun openZipPicker() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
         }
-        pickFileLauncher.launch(intent)
+        pickZipLauncher.launch(intent)
     }
 
-    private fun handlePickedFile(uri: Uri) {
+    private fun openPasswordFilePicker() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+        }
+        pickPasswordFileLauncher.launch(intent)
+    }
+
+    private fun handlePickedZip(uri: Uri) {
         val name = queryFileName(uri) ?: "selected.zip"
         val destFile = File(cacheDir, name)
         contentResolver.openInputStream(uri)?.use { input ->
@@ -72,6 +102,18 @@ class ZipToolActivity : AppCompatActivity() {
         }
         selectedZipPath = destFile.absolutePath
         txtSelectedFile.text = "Selected: $name"
+    }
+
+    private fun handlePickedPasswordFile(uri: Uri) {
+        val name = queryFileName(uri) ?: "passwords.txt"
+        val destFile = File(cacheDir, "pwlist_$name")
+        contentResolver.openInputStream(uri)?.use { input ->
+            FileOutputStream(destFile).use { output -> input.copyTo(output) }
+        }
+        selectedPasswordFilePath = destFile.absolutePath
+        val lineCount = destFile.readLines().size
+        txtSelectedPasswordFile.text = "Selected: $name ($lineCount passwords)"
+        txtSelectedPasswordFile.visibility = View.VISIBLE
     }
 
     private fun queryFileName(uri: Uri): String? {
@@ -89,6 +131,13 @@ class ZipToolActivity : AppCompatActivity() {
             Toast.makeText(this, "Select a ZIP file first", Toast.LENGTH_SHORT).show()
             return
         }
+
+        val useCustomFile = findViewById<RadioButton>(R.id.radioCustomFile).isChecked
+        if (useCustomFile && selectedPasswordFilePath == null) {
+            Toast.makeText(this, "Select a password list file first", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (isRunning.get()) return
         isRunning.set(true)
         progressBar.progress = 0
@@ -97,7 +146,11 @@ class ZipToolActivity : AppCompatActivity() {
         val useNumeric = findViewById<RadioButton>(R.id.radioNumeric).isChecked
 
         Thread {
-            val found = if (useNumeric) tryNumericPins(path) else tryDictionary(path)
+            val found = when {
+                useNumeric -> tryNumericPins(path)
+                useCustomFile -> tryDictionaryFile(path, selectedPasswordFilePath!!)
+                else -> tryBuiltInDictionary(path)
+            }
             runOnUiThread {
                 isRunning.set(false)
                 txtStatus.text = if (found != null) "Password found: $found" else "No match found in this list"
@@ -141,14 +194,25 @@ class ZipToolActivity : AppCompatActivity() {
         return null
     }
 
-    private fun tryDictionary(zipPath: String): String? {
+    private fun tryBuiltInDictionary(zipPath: String): String? {
         val commonPasswords = resources.openRawResource(R.raw.common_passwords)
             .bufferedReader().readLines()
-        for ((index, candidate) in commonPasswords.withIndex()) {
+        return runDictionary(zipPath, commonPasswords)
+    }
+
+    private fun tryDictionaryFile(zipPath: String, listPath: String): String? {
+        val passwords = File(listPath).readLines()
+        return runDictionary(zipPath, passwords)
+    }
+
+    private fun runDictionary(zipPath: String, candidates: List<String>): String? {
+        for ((index, candidate) in candidates.withIndex()) {
             if (!isRunning.get()) return null
-            val progress = ((index.toDouble() / commonPasswords.size) * 100).toInt()
+            val trimmed = candidate.trim()
+            if (trimmed.isEmpty()) continue
+            val progress = ((index.toDouble() / candidates.size) * 100).toInt()
             runOnUiThread { progressBar.progress = progress }
-            if (testPassword(zipPath, candidate.trim())) return candidate.trim()
+            if (testPassword(zipPath, trimmed)) return trimmed
         }
         return null
     }

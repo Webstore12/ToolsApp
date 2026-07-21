@@ -1,9 +1,30 @@
 <resources>
-    <color name="primary">#1E88E5</color>
-    <color name="primary_dark">#1565C0</color>
-    <color name="accent">#FFC107</color>
-    <color name="background">#F5F6FA</color>
-    <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#1A1A1A</color>
-    <color name="text_secondary">#6B6B6B</color>
+    <!-- Base surfaces -->
+    <color name="background">#0E1015</color>
+    <color name="surface">#181B22</color>
+    <color name="surface_elevated">#1F232C</color>
+    <color name="stroke">#2A2F3A</color>
+
+    <!-- Text -->
+    <color name="text_primary">#F2F3F7</color>
+    <color name="text_secondary">#9BA1AE</color>
+    <color name="text_disabled">#5C616D</color>
+
+    <!-- Brand accents -->
+    <color name="accent_primary">#7C5CFF</color>
+    <color name="accent_primary_dark">#5A3FE0</color>
+    <color name="accent_teal">#00D9B5</color>
+    <color name="accent_amber">#FFB020</color>
+    <color name="accent_rose">#FF5C87</color>
+    <color name="accent_blue">#3FA9F5</color>
+
+    <!-- Semantic -->
+    <color name="success">#22C58B</color>
+    <color name="error">#FF5C5C</color>
+
+    <!-- Legacy aliases kept for compatibility -->
+    <color name="primary">@color/accent_primary</color>
+    <color name="primary_dark">@color/accent_primary_dark</color>
+    <color name="accent">@color/accent_amber</color>
+    <color name="card_bg">@color/surface</color>
 </resources>

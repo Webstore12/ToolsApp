@@ -46,6 +46,8 @@ class UnitConverterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_unit_converter)
 
+        findViewById<android.widget.ImageView>(R.id.btnBack).setOnClickListener { finish() }
+
         spinnerCategory = findViewById(R.id.spinnerCategory)
         spinnerFrom = findViewById(R.id.spinnerFromUnit)
         spinnerTo = findViewById(R.id.spinnerToUnit)
@@ -53,8 +55,8 @@ class UnitConverterActivity : AppCompatActivity() {
         txtResult = findViewById(R.id.txtResult)
 
         spinnerCategory.adapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_dropdown_item, categories.keys.toList()
-        )
+            this, R.layout.spinner_item, categories.keys.toList()
+        ).also { it.setDropDownViewResource(R.layout.spinner_dropdown_item) }
 
         spinnerCategory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(p: AdapterView<*>?, v: android.view.View?, pos: Int, id: Long) {
@@ -81,7 +83,8 @@ class UnitConverterActivity : AppCompatActivity() {
 
     private fun populateUnitSpinners(category: String) {
         val units = categories[category]!!.keys.toList()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, units)
+        val adapter = ArrayAdapter(this, R.layout.spinner_item, units)
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown_item)
         spinnerFrom.adapter = adapter
         spinnerTo.adapter = adapter
         if (units.size > 1) spinnerTo.setSelection(1)
@@ -95,7 +98,7 @@ class UnitConverterActivity : AppCompatActivity() {
         val input = editInput.text.toString().toDoubleOrNull()
 
         if (input == null) {
-            txtResult.text = "Result: -"
+            txtResult.text = "-"
             return
         }
 
@@ -107,7 +110,7 @@ class UnitConverterActivity : AppCompatActivity() {
             baseValue / units[toUnit]!!
         }
 
-        txtResult.text = "Result: ${"%.4f".format(result)} $toUnit"
+        txtResult.text = "${"%.4f".format(result)} $toUnit"
     }
 
     private fun convertTemperature(value: Double, from: String, to: String): Double {

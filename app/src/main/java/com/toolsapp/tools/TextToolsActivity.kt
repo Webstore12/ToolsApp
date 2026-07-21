@@ -18,6 +18,8 @@ class TextToolsActivity : AppCompatActivity() {
         val editInput = findViewById<EditText>(R.id.editTextInput)
         val txtOutput = findViewById<TextView>(R.id.txtOutput)
 
+        findViewById<android.widget.ImageView>(R.id.btnBack).setOnClickListener { finish() }
+
         findViewById<Chip>(R.id.chipUpper).setOnClickListener {
             txtOutput.text = editInput.text.toString().uppercase()
         }

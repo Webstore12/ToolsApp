@@ -21,7 +21,9 @@ class QrToolActivity : AppCompatActivity() {
         val editInput = findViewById<EditText>(R.id.editQrInput)
         val imgQr = findViewById<ImageView>(R.id.imgQrCode)
 
-        findViewById<Button>(R.id.btnGenerateQr).setOnClickListener {
+        findViewById<android.widget.ImageView>(R.id.btnBack).setOnClickListener { finish() }
+
+        findViewById<android.view.View>(R.id.btnGenerateQr).setOnClickListener {
             val text = editInput.text.toString()
             if (text.isBlank()) {
                 Toast.makeText(this, "Enter some text first", Toast.LENGTH_SHORT).show()
