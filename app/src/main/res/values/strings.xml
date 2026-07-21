@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Tools Pro</string>
+    <string name="tool_zip">ZIP Password Tool</string>
+    <string name="tool_unit">Unit Converter</string>
+    <string name="tool_qr">QR Code Tool</string>
+    <string name="tool_text">Text Tools</string>
+</resources>
