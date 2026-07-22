@@ -6,10 +6,10 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.view.View
+import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ProgressBar
-import android.widget.RadioButton
-import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -33,12 +33,11 @@ class ZipToolActivity : AppCompatActivity() {
     private var selectedPasswordFilePath: String? = null
     private val isRunning = AtomicBoolean(false)
 
-    private lateinit var txtSelectedFile: TextView
-    private lateinit var txtSelectedPasswordFile: TextView
-    private lateinit var btnPickPasswordFile: View
+    private lateinit var txtSelectedFile: EditText
+    private lateinit var txtSelectedPasswordFile: EditText
     private lateinit var txtStatus: TextView
     private lateinit var progressBar: ProgressBar
-    private lateinit var radioGroup: RadioGroup
+    private lateinit var checkNumericMode: CheckBox
 
     private val pickZipLauncher =
         registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { result ->
@@ -60,22 +59,19 @@ class ZipToolActivity : AppCompatActivity() {
 
         txtSelectedFile = findViewById(R.id.txtSelectedFile)
         txtSelectedPasswordFile = findViewById(R.id.txtSelectedPasswordFile)
-        btnPickPasswordFile = findViewById(R.id.btnPickPasswordFile)
         txtStatus = findViewById(R.id.txtStatus)
         progressBar = findViewById(R.id.progressBar)
-        radioGroup = findViewById(R.id.radioMode)
+        checkNumericMode = findViewById(R.id.checkNumericMode)
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<View>(R.id.btnPickZip).setOnClickListener { openZipPicker() }
-        btnPickPasswordFile.setOnClickListener { openPasswordFilePicker() }
-        findViewById<View>(R.id.btnStart).setOnClickListener { startRecovery() }
 
-        radioGroup.setOnCheckedChangeListener { _, checkedId ->
-            val showCustomPicker = checkedId == R.id.radioCustomFile
-            btnPickPasswordFile.visibility = if (showCustomPicker) View.VISIBLE else View.GONE
-            txtSelectedPasswordFile.visibility =
-                if (showCustomPicker && selectedPasswordFilePath != null) View.VISIBLE else View.GONE
-        }
+        findViewById<View>(R.id.btnPickZip).setOnClickListener { openZipPicker() }
+        txtSelectedFile.setOnClickListener { openZipPicker() }
+
+        findViewById<View>(R.id.btnPickPasswordFile).setOnClickListener { openPasswordFilePicker() }
+        txtSelectedPasswordFile.setOnClickListener { openPasswordFilePicker() }
+
+        findViewById<View>(R.id.btnStart).setOnClickListener { startRecovery() }
     }
 
     private fun openZipPicker() {
@@ -101,7 +97,7 @@ class ZipToolActivity : AppCompatActivity() {
             FileOutputStream(destFile).use { output -> input.copyTo(output) }
         }
         selectedZipPath = destFile.absolutePath
-        txtSelectedFile.text = "Selected: $name"
+        txtSelectedFile.setText(name)
     }
 
     private fun handlePickedPasswordFile(uri: Uri) {
@@ -112,8 +108,7 @@ class ZipToolActivity : AppCompatActivity() {
         }
         selectedPasswordFilePath = destFile.absolutePath
         val lineCount = destFile.readLines().size
-        txtSelectedPasswordFile.text = "Selected: $name ($lineCount passwords)"
-        txtSelectedPasswordFile.visibility = View.VISIBLE
+        txtSelectedPasswordFile.setText("$name ($lineCount passwords)")
     }
 
     private fun queryFileName(uri: Uri): String? {
@@ -132,28 +127,26 @@ class ZipToolActivity : AppCompatActivity() {
             return
         }
 
-        val useCustomFile = findViewById<RadioButton>(R.id.radioCustomFile).isChecked
-        if (useCustomFile && selectedPasswordFilePath == null) {
-            Toast.makeText(this, "Select a password list file first", Toast.LENGTH_SHORT).show()
-            return
-        }
-
         if (isRunning.get()) return
         isRunning.set(true)
         progressBar.progress = 0
-        txtStatus.text = "Running..."
+        txtStatus.text = "> starting recovery..._"
 
-        val useNumeric = findViewById<RadioButton>(R.id.radioNumeric).isChecked
+        val useNumeric = checkNumericMode.isChecked
+        val customFile = selectedPasswordFilePath
 
         Thread {
             val found = when {
                 useNumeric -> tryNumericPins(path)
-                useCustomFile -> tryDictionaryFile(path, selectedPasswordFilePath!!)
+                customFile != null -> tryDictionaryFile(path, customFile)
                 else -> tryBuiltInDictionary(path)
             }
             runOnUiThread {
                 isRunning.set(false)
-                txtStatus.text = if (found != null) "Password found: $found" else "No match found in this list"
+                txtStatus.text = if (found != null)
+                    "> password found: $found"
+                else
+                    "> no match found in this list_"
             }
         }.start()
     }
@@ -174,10 +167,9 @@ class ZipToolActivity : AppCompatActivity() {
     }
 
     private fun tryNumericPins(zipPath: String): String? {
-        // Tries 4 to 6 digit numeric PINs - covers common lightweight ZIP passwords.
         val ranges = listOf(4, 5, 6)
         var attempts = 0
-        val totalEstimate = 1_110_000 // rough total for progress bar feel
+        val totalEstimate = 1_110_000
         for (length in ranges) {
             val max = Math.pow(10.0, length.toDouble()).toInt()
             for (i in 0 until max) {
@@ -186,7 +178,10 @@ class ZipToolActivity : AppCompatActivity() {
                 attempts++
                 if (attempts % 500 == 0) {
                     val progress = ((attempts.toDouble() / totalEstimate) * 100).toInt().coerceAtMost(99)
-                    runOnUiThread { progressBar.progress = progress }
+                    runOnUiThread {
+                        progressBar.progress = progress
+                        txtStatus.text = "> trying: $candidate"
+                    }
                 }
                 if (testPassword(zipPath, candidate)) return candidate
             }
@@ -211,7 +206,10 @@ class ZipToolActivity : AppCompatActivity() {
             val trimmed = candidate.trim()
             if (trimmed.isEmpty()) continue
             val progress = ((index.toDouble() / candidates.size) * 100).toInt()
-            runOnUiThread { progressBar.progress = progress }
+            runOnUiThread {
+                progressBar.progress = progress
+                txtStatus.text = "> trying: $trimmed"
+            }
             if (testPassword(zipPath, trimmed)) return trimmed
         }
         return null

@@ -11,14 +11,15 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="12dp"
+        android:background="@color/deep_green"
+        android:paddingHorizontal="8dp"
         android:paddingVertical="14dp">
 
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
@@ -26,10 +27,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tool_text"
+            android:fontFamily="monospace"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/text_primary"
-            android:layout_marginStart="8dp" />
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="6dp" />
     </LinearLayout>
 
     <ScrollView
@@ -40,156 +42,145 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
 
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp">
+                android:hint="Your text"
+                app:boxStrokeColor="@color/deep_green"
+                app:hintTextColor="@color/text_secondary"
+                android:layout_marginBottom="18dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="YOUR TEXT"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11.5sp"
-                    android:letterSpacing="0.1"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <EditText
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editTextInput"
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:gravity="top"
-                    android:background="@drawable/bg_input"
-                    android:hint="Type or paste text here"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary" />
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    android:textSize="13.5sp" />
 
-            </LinearLayout>
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <LinearLayout
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ACTIONS"
+                android:fontFamily="monospace"
+                android:textColor="@color/text_secondary"
+                android:textSize="11.5sp"
+                android:letterSpacing="0.08"
+                android:layout_marginBottom="10dp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupActions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="20dp">
 
-                <TextView
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipUpper"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ACTIONS"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11.5sp"
-                    android:letterSpacing="0.1"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="10dp" />
+                    android:text="UPPERCASE"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    app:chipBackgroundColor="@color/surface_elevated"
+                    app:chipStrokeColor="@color/deep_green"
+                    app:chipStrokeWidth="1.2dp" />
 
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupActions"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLower"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="lowercase"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    app:chipBackgroundColor="@color/surface_elevated"
+                    app:chipStrokeColor="@color/deep_green"
+                    app:chipStrokeWidth="1.2dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipUpper"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="UPPERCASE"
-                        android:textColor="@color/text_primary"
-                        app:chipBackgroundColor="@color/surface_elevated"
-                        app:chipStrokeColor="@color/stroke"
-                        app:chipStrokeWidth="1dp" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWordCount"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Word Count"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    app:chipBackgroundColor="@color/surface_elevated"
+                    app:chipStrokeColor="@color/deep_green"
+                    app:chipStrokeWidth="1.2dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLower"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="lowercase"
-                        android:textColor="@color/text_primary"
-                        app:chipBackgroundColor="@color/surface_elevated"
-                        app:chipStrokeColor="@color/stroke"
-                        app:chipStrokeWidth="1dp" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBase64Encode"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Base64 Encode"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    app:chipBackgroundColor="@color/surface_elevated"
+                    app:chipStrokeColor="@color/deep_green"
+                    app:chipStrokeWidth="1.2dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipWordCount"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Word Count"
-                        android:textColor="@color/text_primary"
-                        app:chipBackgroundColor="@color/surface_elevated"
-                        app:chipStrokeColor="@color/stroke"
-                        app:chipStrokeWidth="1dp" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBase64Decode"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Base64 Decode"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    app:chipBackgroundColor="@color/surface_elevated"
+                    app:chipStrokeColor="@color/deep_green"
+                    app:chipStrokeWidth="1.2dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipBase64Encode"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Base64 Encode"
-                        android:textColor="@color/text_primary"
-                        app:chipBackgroundColor="@color/surface_elevated"
-                        app:chipStrokeColor="@color/stroke"
-                        app:chipStrokeWidth="1dp" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSha256"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SHA-256 Hash"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    app:chipBackgroundColor="@color/surface_elevated"
+                    app:chipStrokeColor="@color/deep_green"
+                    app:chipStrokeWidth="1.2dp" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipBase64Decode"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Base64 Decode"
-                        android:textColor="@color/text_primary"
-                        app:chipBackgroundColor="@color/surface_elevated"
-                        app:chipStrokeColor="@color/stroke"
-                        app:chipStrokeWidth="1dp" />
+            </com.google.android.material.chip.ChipGroup>
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipSha256"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="SHA-256 Hash"
-                        android:textColor="@color/text_primary"
-                        app:chipBackgroundColor="@color/surface_elevated"
-                        app:chipStrokeColor="@color/stroke"
-                        app:chipStrokeWidth="1dp" />
-
-                </com.google.android.material.chip.ChipGroup>
-
-            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="&gt; OUTPUT"
+                android:fontFamily="monospace"
+                android:textColor="@color/text_secondary"
+                android:textSize="11.5sp"
+                android:letterSpacing="0.08"
+                android:layout_marginBottom="10dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_terminal"
                 android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="RESULT"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11.5sp"
-                    android:letterSpacing="0.1"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
 
                 <TextView
                     android:id="@+id/txtOutput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="70dp"
-                    android:background="@drawable/bg_input"
-                    android:textColor="@color/text_primary"
-                    android:textIsSelectable="true" />
+                    android:fontFamily="monospace"
+                    android:textColor="@color/terminal_text"
+                    android:textSize="13.5sp"
+                    android:textIsSelectable="true"
+                    android:text="_" />
 
             </LinearLayout>
 

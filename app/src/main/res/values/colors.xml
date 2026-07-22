@@ -1,30 +1,42 @@
 <resources>
     <!-- Base surfaces -->
-    <color name="background">#0E1015</color>
-    <color name="surface">#181B22</color>
-    <color name="surface_elevated">#1F232C</color>
-    <color name="stroke">#2A2F3A</color>
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_elevated">#F4F8F5</color>
+    <color name="stroke">#CFE0D3</color>
 
-    <!-- Text -->
-    <color name="text_primary">#F2F3F7</color>
-    <color name="text_secondary">#9BA1AE</color>
-    <color name="text_disabled">#5C616D</color>
+    <!-- Deep green brand -->
+    <color name="deep_green">#175D3B</color>
+    <color name="deep_green_dark">#0E4028</color>
+    <color name="deep_green_light">#2E8B57</color>
 
-    <!-- Brand accents -->
-    <color name="accent_primary">#7C5CFF</color>
-    <color name="accent_primary_dark">#5A3FE0</color>
-    <color name="accent_teal">#00D9B5</color>
-    <color name="accent_amber">#FFB020</color>
-    <color name="accent_rose">#FF5C87</color>
-    <color name="accent_blue">#3FA9F5</color>
+    <!-- Terminal accents -->
+    <color name="terminal_bg">#0B1F14</color>
+    <color name="terminal_text">#3CFF8E</color>
+    <color name="terminal_text_dim">#2FBE6F</color>
+
+    <!-- Text on white -->
+    <color name="text_primary">#14201A</color>
+    <color name="text_secondary">#5D6E63</color>
+    <color name="text_disabled">#A2B0A7</color>
+
+    <!-- Badge tints (all green family, varied depth) -->
+    <color name="badge_forest">#14532D</color>
+    <color name="badge_moss">#2F7D4F</color>
+    <color name="badge_mint">#1FAA6B</color>
+    <color name="badge_olive">#4B7F3D</color>
 
     <!-- Semantic -->
-    <color name="success">#22C58B</color>
-    <color name="error">#FF5C5C</color>
+    <color name="success">#1E8449</color>
+    <color name="error">#C0392B</color>
 
     <!-- Legacy aliases kept for compatibility -->
-    <color name="primary">@color/accent_primary</color>
-    <color name="primary_dark">@color/accent_primary_dark</color>
-    <color name="accent">@color/accent_amber</color>
+    <color name="primary">@color/deep_green</color>
+    <color name="primary_dark">@color/deep_green_dark</color>
+    <color name="accent">@color/terminal_text</color>
     <color name="card_bg">@color/surface</color>
+    <color name="accent_primary">@color/deep_green</color>
+    <color name="accent_teal">@color/badge_mint</color>
+    <color name="accent_amber">@color/badge_olive</color>
+    <color name="accent_rose">@color/badge_moss</color>
 </resources>

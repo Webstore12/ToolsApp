@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -10,14 +11,15 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="12dp"
+        android:background="@color/deep_green"
+        android:paddingHorizontal="8dp"
         android:paddingVertical="14dp">
 
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
@@ -25,127 +27,112 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tool_unit"
+            android:fontFamily="monospace"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/text_primary"
-            android:layout_marginStart="8dp" />
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="6dp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CATEGORY"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerCategory"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_input"
+            android:popupBackground="@color/surface"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VALUE"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/editInputValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="0"
+            android:fontFamily="monospace"
+            android:textColor="@color/deep_green"
+            android:textColorHint="@color/text_disabled"
+            android:textSize="15sp"
+            android:inputType="numberDecimal"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FROM"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerFromUnit"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_input"
+            android:popupBackground="@color/surface"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TO"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerToUnit"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_input"
+            android:popupBackground="@color/surface"
+            android:layout_marginBottom="22dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CATEGORY"
-                android:textColor="@color/text_secondary"
-                android:textSize="11.5sp"
-                android:letterSpacing="0.1"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spinnerCategory"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_input"
-                android:popupBackground="@color/surface_elevated" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="VALUE"
-                android:textColor="@color/text_secondary"
-                android:textSize="11.5sp"
-                android:letterSpacing="0.1"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <EditText
-                android:id="@+id/editInputValue"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_input"
-                android:hint="Enter value"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:inputType="numberDecimal"
-                android:layout_marginBottom="16dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="FROM"
-                android:textColor="@color/text_secondary"
-                android:textSize="11.5sp"
-                android:letterSpacing="0.1"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spinnerFromUnit"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_input"
-                android:popupBackground="@color/surface_elevated"
-                android:layout_marginBottom="16dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="TO"
-                android:textColor="@color/text_secondary"
-                android:textSize="11.5sp"
-                android:letterSpacing="0.1"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <Spinner
-                android:id="@+id/spinnerToUnit"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_input"
-                android:popupBackground="@color/surface_elevated" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
+            android:background="@drawable/bg_terminal"
             android:padding="18dp"
             android:gravity="center">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="RESULT"
-                android:textColor="@color/text_secondary"
+                android:text="&gt; RESULT"
+                android:fontFamily="monospace"
+                android:textColor="@color/terminal_text_dim"
                 android:textSize="11.5sp"
-                android:letterSpacing="0.1"
-                android:textStyle="bold"
+                android:letterSpacing="0.08"
                 android:layout_marginBottom="6dp" />
 
             <TextView
@@ -153,9 +140,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="24sp"
+                android:fontFamily="monospace"
+                android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="@color/accent_teal" />
+                android:textColor="@color/terminal_text" />
 
         </LinearLayout>
 

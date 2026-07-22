@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -11,14 +12,15 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="12dp"
+        android:background="@color/deep_green"
+        android:paddingHorizontal="8dp"
         android:paddingVertical="14dp">
 
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
@@ -26,10 +28,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tool_zip"
+            android:fontFamily="monospace"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/text_primary"
-            android:layout_marginStart="8dp" />
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="6dp" />
     </LinearLayout>
 
     <ScrollView
@@ -40,222 +43,201 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
 
-            <!-- Info card -->
-            <TextView
+            <!-- ZIP file path -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/boxZipPath"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
-                android:padding="16dp"
-                android:text="Recover a forgotten password on a ZIP file you own. Choose numeric PINs, the built-in common-password list, or supply your own password list."
-                android:textColor="@color/text_secondary"
-                android:textSize="13.5sp"
-                android:lineSpacingExtra="3dp"
-                android:layout_marginBottom="16dp" />
-
-            <!-- File selection card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp"
+                android:hint="Enter ZIP file path"
+                app:boxStrokeColor="@color/deep_green"
+                app:hintTextColor="@color/text_secondary"
+                app:startIconDrawable="@drawable/ic_folder"
                 android:layout_marginBottom="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ZIP FILE"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11.5sp"
-                    android:letterSpacing="0.1"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="10dp" />
-
-                <LinearLayout
-                    android:id="@+id/btnPickZip"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:background="@drawable/bg_button_secondary"
-                    android:padding="14dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:src="@drawable/ic_folder" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="10dp"
-                        android:text="Choose ZIP file"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
-
-                <TextView
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/txtSelectedFile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="No file selected"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12.5sp"
-                    android:layout_marginTop="10dp" />
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    android:textSize="13.5sp"
+                    android:text="" />
 
-            </LinearLayout>
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Mode selection card -->
-            <LinearLayout
+            <!-- Password list path -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/boxPasswordPath"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp">
+                android:hint="Enter password list path"
+                app:boxStrokeColor="@color/deep_green"
+                app:hintTextColor="@color/text_secondary"
+                app:startIconDrawable="@drawable/ic_file_text"
+                android:layout_marginBottom="20dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="RECOVERY METHOD"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11.5sp"
-                    android:letterSpacing="0.1"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <RadioGroup
-                    android:id="@+id/radioMode"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <RadioButton
-                        android:id="@+id/radioNumeric"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Numeric PIN (up to 6 digits)"
-                        android:textColor="@color/text_primary"
-                        android:buttonTint="@color/accent_primary"
-                        android:paddingVertical="6dp"
-                        android:checked="true" />
-
-                    <RadioButton
-                        android:id="@+id/radioDictionary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Built-in common password list"
-                        android:textColor="@color/text_primary"
-                        android:buttonTint="@color/accent_primary"
-                        android:paddingVertical="6dp" />
-
-                    <RadioButton
-                        android:id="@+id/radioCustomFile"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="My own password list (.txt)"
-                        android:textColor="@color/text_primary"
-                        android:buttonTint="@color/accent_primary"
-                        android:paddingVertical="6dp" />
-
-                </RadioGroup>
-
-                <LinearLayout
-                    android:id="@+id/btnPickPasswordFile"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:background="@drawable/bg_button_secondary"
-                    android:padding="14dp"
-                    android:layout_marginTop="10dp"
-                    android:visibility="gone"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:src="@drawable/ic_folder" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="10dp"
-                        android:text="Choose password list (.txt)"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
-
-                <TextView
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/txtSelectedPasswordFile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text=""
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12.5sp"
-                    android:layout_marginTop="8dp"
-                    android:visibility="gone" />
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/deep_green"
+                    android:textSize="13.5sp"
+                    android:text="Default_Passwords.txt (built-in)" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Numeric PIN toggle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="20dp">
+
+                <CheckBox
+                    android:id="@+id/checkNumericMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/deep_green" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Try numeric PINs instead (4-6 digits, ignores password list)"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12.5sp" />
 
             </LinearLayout>
 
-            <!-- Start button -->
+            <!-- Execute button -->
             <LinearLayout
                 android:id="@+id/btnStart"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:background="@drawable/bg_button_primary"
-                android:padding="15dp"
-                android:layout_marginBottom="20dp"
+                android:padding="16dp"
+                android:layout_marginBottom="14dp"
                 android:clickable="true"
                 android:focusable="true">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Start Recovery"
+                    android:text="EXECUTE"
+                    android:fontFamily="monospace"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
+                    android:letterSpacing="0.08"
                     android:textSize="15sp" />
 
             </LinearLayout>
 
-            <!-- Status card -->
+            <!-- Pick zip / pick password list quick buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="22dp">
+
+                <LinearLayout
+                    android:id="@+id/btnPickZip"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="@drawable/bg_button_secondary"
+                    android:padding="13dp"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BROWSE ZIP"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/deep_green"
+                        android:textStyle="bold"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnPickPasswordFile"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="@drawable/bg_button_secondary"
+                    android:padding="13dp"
+                    android:layout_marginStart="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BROWSE LIST"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/deep_green"
+                        android:textStyle="bold"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Terminal output -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
+                android:background="@drawable/bg_terminal"
+                android:padding="16dp"
+                android:layout_marginBottom="18dp">
 
                 <ProgressBar
                     android:id="@+id/progressBar"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="6dp"
+                    android:layout_height="5dp"
                     android:max="100"
                     android:progress="0"
-                    android:progressTint="@color/accent_primary"
+                    android:progressTint="@color/terminal_text"
                     android:layout_marginBottom="10dp" />
 
                 <TextView
                     android:id="@+id/txtStatus"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Idle"
-                    android:textColor="@color/text_primary"
-                    android:textStyle="bold"
-                    android:textSize="14sp" />
+                    android:text="&gt; idle. waiting for input_"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/terminal_text"
+                    android:textSize="13.5sp" />
 
             </LinearLayout>
+
+            <!-- Footer -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tools Pro — ZIP Password Tool\nFor recovering passwords on ZIP files you own. Not affiliated with any hacking group; not for use on files you don't have rights to."
+                android:fontFamily="monospace"
+                android:textColor="@color/text_secondary"
+                android:textSize="11.5sp"
+                android:lineSpacingExtra="3dp" />
 
         </LinearLayout>
     </ScrollView>

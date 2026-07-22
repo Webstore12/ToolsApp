@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -10,14 +11,15 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="12dp"
+        android:background="@color/deep_green"
+        android:paddingHorizontal="8dp"
         android:paddingVertical="14dp">
 
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
             android:background="?attr/selectableItemBackgroundBorderless" />
 
@@ -25,66 +27,69 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tool_qr"
+            android:fontFamily="monospace"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/text_primary"
-            android:layout_marginStart="8dp" />
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="6dp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
-        <LinearLayout
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="16dp"
+            android:hint="Enter text or link"
+            app:boxStrokeColor="@color/deep_green"
+            app:hintTextColor="@color/text_secondary"
             android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editQrInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="@color/deep_green"
+                android:textSize="14sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/btnGenerateQr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:background="@drawable/bg_button_primary"
+            android:padding="16dp"
+            android:layout_marginBottom="22dp"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="TEXT OR LINK"
-                android:textColor="@color/text_secondary"
-                android:textSize="11.5sp"
-                android:letterSpacing="0.1"
+                android:text="GENERATE"
+                android:fontFamily="monospace"
+                android:textColor="#FFFFFF"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <EditText
-                android:id="@+id/editQrInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_input"
-                android:hint="e.g. https://example.com"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:layout_marginBottom="14dp" />
-
-            <LinearLayout
-                android:id="@+id/btnGenerateQr"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:background="@drawable/bg_button_primary"
-                android:padding="15dp"
-                android:clickable="true"
-                android:focusable="true">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Generate QR Code"
-                    android:textColor="#FFFFFF"
-                    android:textStyle="bold"
-                    android:textSize="15sp" />
-            </LinearLayout>
-
+                android:letterSpacing="0.08"
+                android:textSize="15sp" />
         </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="&gt; QR_OUTPUT"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="10dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -92,23 +97,12 @@
             android:orientation="vertical"
             android:gravity="center"
             android:background="@drawable/bg_card"
-            android:padding="24dp">
+            android:padding="20dp">
 
-            <androidx.cardview.widget.CardView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="12dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardElevation="0dp"
-                xmlns:app="http://schemas.android.com/apk/res-auto">
-
-                <ImageView
-                    android:id="@+id/imgQrCode"
-                    android:layout_width="240dp"
-                    android:layout_height="240dp"
-                    android:padding="12dp" />
-
-            </androidx.cardview.widget.CardView>
+            <ImageView
+                android:id="@+id/imgQrCode"
+                android:layout_width="230dp"
+                android:layout_height="230dp" />
 
         </LinearLayout>
 
